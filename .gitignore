@@ -36,3 +36,11 @@ Thumbs.db
 *.class
 *.jar
 *.war
+
+# 报告 / 运行临时产物
+.report_tmp.zip
+.report_unpacked/
+
+# 必须随仓库提交的编译期 / 运行时依赖 jar
+!lib/*.jar
+!src/main/webapp/WEB-INF/lib/*.jar

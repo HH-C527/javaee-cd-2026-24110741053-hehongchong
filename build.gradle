@@ -1,5 +1,6 @@
 plugins {
     id 'java'
+    id 'war'
 }
 
 group = 'com.example.music'
@@ -20,4 +21,9 @@ dependencies {
             'lib/h2-1.4.200.jar',
             'lib/jstl-1.2.jar'
     )
+}
+
+// 生成的 WAR 包名决定部署后的访问路径：music.war -> http://localhost:8080/music/
+war {
+    archiveFileName = 'music.war'
 }
