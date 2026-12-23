@@ -334,10 +334,25 @@ javatest/
 
 仓库已关联远端：`https://github.com/HH-C527/music-playlist.git`。提交信息采用 `类型(范围): 说明` 格式，类型取 `feat / fix / refactor / docs / test / chore`。
 
+### 分支模型
+| 分支 | 作用 |
+|---|---|
+| `main` | 可运行主干，节点验收后由 `dev` 合入 |
+| `dev` | 集成分支，新功能从 `dev` 切出 `feature/功能名`，完成后合回 `dev` |
+| `feature/*` | 功能分支，按功能命名（如 `feature/playlist-recommend`） |
+
+### 里程碑标签
+| 标签 | 节点 | 对应产出 |
+|---|---|---|
+| `v0.1` | 需求冻结 | 需求规格说明书、用例模型、功能与非功能清单、验收标准 |
+| `v0.2` | 架构评审通过 | 架构设计、数据库设计、接口清单、技术选型 ADR |
+| `v0.5` | 中期可运行版本 | 歌单 / 歌曲 / 收藏 / 推荐核心功能可运行，db 脚本可重建 |
+| `v1.0` | 答辩版本 | 功能、需求 / 设计 / 测试文档、数据库脚本、AI 记录与工程总结齐备 |
+
 ```bash
 git add .
 git commit -m "docs: 补齐需求/设计/测试文档与数据库脚本"
-git push origin master
+git push origin dev      # 功能先合入 dev，验收后再合入 main
 ```
 
 > 提交前请确认 `lib/*.jar` 与 `src/main/webapp/WEB-INF/lib/*.jar` 出现在 `git status` 中（约 3MB），否则他人克隆后无法编译。
