@@ -42,6 +42,18 @@ Thumbs.db
 .report_tmp.zip
 .report_unpacked/
 
+# 本地数据库文件（H2 演示数据，不入库）
+javatest-music/
+
+# 密钥 / 证书 / 本地敏感配置
+*.key
+*.pem
+*.p12
+*.jks
+.env
+secrets.properties
+config-local.properties
+
 # 必须随仓库提交的编译期 / 运行时依赖 jar
 !lib/*.jar
 !src/main/webapp/WEB-INF/lib/*.jar

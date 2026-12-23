@@ -11,6 +11,15 @@
 
 ---
 
+## 课程设计信息
+
+| 项 | 内容 |
+|---|---|
+| 题目名称 | 自然音乐歌单推荐与收藏系统 |
+| 题目 / 抽题编号 | `<待填>` |
+| 姓名 / 学号 | `<待填>` |
+| AI 工具声明 | 开发过程使用豆包 AI 编程助手辅助代码审阅、脚本与文档草案生成；明细见 `AI_LOG.md`，未整包提交 AI 生成项目，未伪造运行结果 |
+
 ## 项目简介
 
 本项目以「自然音乐（雨声、森林、海浪、鸟鸣等）」为主题，实现了一个完整的 Java EE Web 应用：
@@ -90,8 +99,8 @@ Tomcat 9 下载：<https://tomcat.apache.org/download-90.cgi>
 ### 1. 克隆项目
 
 ```bash
-git clone https://github.com/<your-account>/javatest.git
-cd javatest
+git clone https://github.com/HH-C527/music-playlist.git
+cd music-playlist
 ```
 
 > 仓库已包含 `lib/servlet-api.jar`、`lib/h2-1.4.200.jar`、`lib/jstl-1.2.jar`，**克隆后无需联网下载依赖**。
@@ -221,14 +230,21 @@ rm -rf $CATALINA_HOME/webapps/music $CATALINA_HOME/webapps/music.war
 
 ```
 javatest/
-├── build.gradle                    # Gradle 构建（java + war 插件）
-├── settings.gradle
-├── gradlew / gradlew.bat
-├── gradle/wrapper/                 # Gradle 7.6.4 Wrapper
+├── build.gradle / settings.gradle / gradle.properties
+├── gradlew / gradlew.bat / gradle/wrapper/   # Gradle Wrapper
 ├── lib/                            # 编译期依赖（必须提交）
 │   ├── servlet-api.jar
 │   ├── h2-1.4.200.jar
 │   └── jstl-1.2.jar
+├── db/                             # 建库与初始化脚本
+│   ├── schema.sql                  # 7 张表 DDL + 索引
+│   └── data.sql                    # 演示数据（用户/歌曲/歌单/标签/收藏）
+├── docs/
+│   ├── 需求/需求规格说明书.md
+│   ├── 设计/架构设计说明书.md · 数据库设计说明书.md · 接口清单.md
+│   ├── 测试/测试用例集.md · 测试报告.md · 缺陷登记与回归记录.md
+│   └── 工程总结报告.md
+├── AI_LOG.md                       # AI 协作记录（分级登记）
 └── src/main/
     ├── java/com/example/music/
     │   ├── entity/                 # Song、Playlist、Tag、User、Favorite、RecommendItem
@@ -244,6 +260,19 @@ javatest/
             ├── lib/                # 运行时依赖（h2 + jstl）
             └── views/              # 7 个 JSP 页面 + common/header、footer
 ```
+
+### 文档索引
+| 文档 | 路径 |
+|---|---|
+| 需求规格说明书 | `docs/需求/需求规格说明书.md` |
+| 架构设计说明书 | `docs/设计/架构设计说明书.md` |
+| 数据库设计说明书 | `docs/设计/数据库设计说明书.md` |
+| 接口清单 | `docs/设计/接口清单.md` |
+| 测试用例集 | `docs/测试/测试用例集.md` |
+| 测试报告 | `docs/测试/测试报告.md` |
+| 缺陷登记与回归记录 | `docs/测试/缺陷登记与回归记录.md` |
+| 工程总结报告 | `docs/工程总结报告.md` |
+| AI 协作记录 | `AI_LOG.md` |
 
 ---
 
@@ -301,18 +330,17 @@ javatest/
 
 ---
 
-## 上传到 GitHub 的步骤
+## 版本与提交说明
+
+仓库已关联远端：`https://github.com/HH-C527/music-playlist.git`。提交信息采用 `类型(范围): 说明` 格式，类型取 `feat / fix / refactor / docs / test / chore`。
 
 ```bash
-git init
 git add .
-git commit -m "feat: 自然音乐歌单推荐与收藏系统（Java EE）"
-git branch -M main
-git remote add origin https://github.com/<your-account>/javatest.git
-git push -u origin main
+git commit -m "docs: 补齐需求/设计/测试文档与数据库脚本"
+git push origin master
 ```
 
-> 提交前请确认 `lib/*.jar` 出现在 `git status` 中（约 3MB），否则他人克隆后无法编译。
+> 提交前请确认 `lib/*.jar` 与 `src/main/webapp/WEB-INF/lib/*.jar` 出现在 `git status` 中（约 3MB），否则他人克隆后无法编译。
 
 ---
 
