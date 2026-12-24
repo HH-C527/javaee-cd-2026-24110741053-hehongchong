@@ -99,8 +99,8 @@ Tomcat 9 下载：<https://tomcat.apache.org/download-90.cgi>
 ### 1. 克隆项目
 
 ```bash
-git clone https://github.com/HH-C527/music-playlist.git
-cd music-playlist
+git clone https://github.com/HH-C527/javaee-cd-2026-24110741053-hehongchong.git
+cd javaee-cd-2026-24110741053-hehongchong
 ```
 
 > 仓库已包含 `lib/servlet-api.jar`、`lib/h2-1.4.200.jar`、`lib/jstl-1.2.jar`，**克隆后无需联网下载依赖**。
@@ -332,7 +332,7 @@ javatest/
 
 ## 版本与提交说明
 
-仓库已关联远端：`https://github.com/HH-C527/music-playlist.git`。提交信息采用 `类型(范围): 说明` 格式，类型取 `feat / fix / refactor / docs / test / chore`。
+仓库已关联远端：`https://github.com/HH-C527/javaee-cd-2026-24110741053-hehongchong.git`。提交信息采用 `类型(范围): 说明` 格式，类型取 `feat / fix / refactor / docs / test / chore`。
 
 ### 分支模型
 | 分支 | 作用 |
