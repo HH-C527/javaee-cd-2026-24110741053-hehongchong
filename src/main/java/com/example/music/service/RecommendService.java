@@ -190,7 +190,8 @@ public class RecommendService {
                 continue;
             }
 
-            // 余弦相似度
+            // 余弦相似度：收藏记录表示为 0/1 向量（收藏=1，未收藏=0）
+            // sim(A,B) = 共同收藏数 / sqrt(|我的收藏| · |对方收藏|)，对应架构设计说明书 5.4 节
             double similarity = common / Math.sqrt(myIds.size() * (double) otherIds.size());
 
             // 该用户收藏、而我未收藏的歌单
