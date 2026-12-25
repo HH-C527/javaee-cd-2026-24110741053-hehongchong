@@ -27,3 +27,15 @@ dependencies {
 war {
     archiveFileName = 'music.war'
 }
+
+// 将仓库根目录的 db/ 脚本纳入运行时 classpath（WEB-INF/classes/db/），
+// 使启动时 SchemaInit 可从 classpath 读取 schema.sql 作为唯一 DDL 来源。
+// srcDir 指向项目根并仅 include db/**，保留 db/ 目录前缀，避免脚本平铺到 classes 根。
+sourceSets {
+    main {
+        resources {
+            srcDir '.'
+            include 'db/**'
+        }
+    }
+}

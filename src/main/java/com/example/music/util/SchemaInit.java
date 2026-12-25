@@ -1,73 +1,20 @@
 package com.example.music.util;
 
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
 /**
- * 建表 + 演示数据初始化（应用启动时由 AppInitListener 调用）
+ * 演示数据初始化（应用启动时由 AppInitListener 调用）。
+ * 表结构 / 索引的唯一 DDL 来源为 classpath:db/schema.sql，本类不再内联建表语句，
+ * 避免 Java 代码与 SQL 脚本两份 DDL 不一致。
  */
 public class SchemaInit {
-
-    /** 建表语句 */
-    private static final String[] DDL = {
-        // 用户表
-        "CREATE TABLE IF NOT EXISTS user ("
-            + " id BIGINT AUTO_INCREMENT PRIMARY KEY,"
-            + " username VARCHAR(50) NOT NULL UNIQUE,"
-            + " nickname VARCHAR(100),"
-            + " avatar VARCHAR(50)"
-            + ")",
-        // 歌曲表
-        "CREATE TABLE IF NOT EXISTS song ("
-            + " id BIGINT AUTO_INCREMENT PRIMARY KEY,"
-            + " title VARCHAR(200) NOT NULL,"
-            + " artist VARCHAR(100),"
-            + " category VARCHAR(50),"
-            + " mood VARCHAR(50),"
-            + " duration_sec INT DEFAULT 0,"
-            + " play_count INT DEFAULT 0,"
-            + " cover VARCHAR(100)"
-            + ")",
-        // 歌单表
-        "CREATE TABLE IF NOT EXISTS playlist ("
-            + " id BIGINT AUTO_INCREMENT PRIMARY KEY,"
-            + " name VARCHAR(200) NOT NULL,"
-            + " description VARCHAR(500),"
-            + " category VARCHAR(50),"
-            + " cover VARCHAR(100),"
-            + " play_count INT DEFAULT 0,"
-            + " create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP"
-            + ")",
-        // 标签表
-        "CREATE TABLE IF NOT EXISTS tag ("
-            + " id BIGINT AUTO_INCREMENT PRIMARY KEY,"
-            + " name VARCHAR(50) NOT NULL UNIQUE,"
-            + " category VARCHAR(50)"
-            + ")",
-        // 歌单-歌曲关联表
-        "CREATE TABLE IF NOT EXISTS playlist_song ("
-            + " playlist_id BIGINT NOT NULL,"
-            + " song_id BIGINT NOT NULL,"
-            + " sort_order INT DEFAULT 0,"
-            + " PRIMARY KEY (playlist_id, song_id)"
-            + ")",
-        // 歌单-标签关联表
-        "CREATE TABLE IF NOT EXISTS playlist_tag ("
-            + " playlist_id BIGINT NOT NULL,"
-            + " tag_id BIGINT NOT NULL,"
-            + " PRIMARY KEY (playlist_id, tag_id)"
-            + ")",
-        // 收藏表
-        "CREATE TABLE IF NOT EXISTS favorite ("
-            + " id BIGINT AUTO_INCREMENT PRIMARY KEY,"
-            + " user_id BIGINT NOT NULL,"
-            + " playlist_id BIGINT NOT NULL,"
-            + " create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,"
-            + " UNIQUE (user_id, playlist_id)"
-            + ")"
-    };
 
     /** 演示数据：标签 */
     private static final String[][] TAGS = {
@@ -151,10 +98,8 @@ public class SchemaInit {
             conn = DBUtil.getConnection();
             Statement st = conn.createStatement();
 
-            // 1. 建表
-            for (String sql : DDL) {
-                st.execute(sql);
-            }
+            // 1. 建表 + 索引（DDL 唯一来源：classpath:db/schema.sql）
+            runSchemaScript(conn);
 
             // 2. 只在首次（歌曲表为空）时插入演示数据
             ResultSet rs = st.executeQuery("SELECT COUNT(*) FROM song");
@@ -171,8 +116,57 @@ public class SchemaInit {
         } catch (SQLException e) {
             System.err.println("[SchemaInit] 初始化失败: " + e.getMessage());
             e.printStackTrace();
+        } catch (IOException e) {
+            System.err.println("[SchemaInit] 读取建库脚本失败: " + e.getMessage());
+            e.printStackTrace();
         } finally {
             DBUtil.close(conn);
+        }
+    }
+
+    /**
+     * 从 classpath 读取 db/schema.sql，按分号拆分逐条执行建表与索引语句。
+     * 跳过注释行与空行；脚本内不出现字符串包裹的分号或存储过程。
+     */
+    private static void runSchemaScript(Connection conn) throws SQLException, IOException {
+        String script = readResource("db/schema.sql");
+        StringBuilder stmt = new StringBuilder();
+        for (String raw : script.split("\r?\n")) {
+            String line = raw.trim();
+            // 剥离行内尾随注释（本脚本注释均位于列尾，字符串内不含 "--"）
+            int dash = line.indexOf("--");
+            if (dash >= 0) {
+                line = line.substring(0, dash).trim();
+            }
+            if (line.isEmpty() || line.startsWith("--")) {
+                continue;
+            }
+            stmt.append(line).append(" ");
+            if (line.endsWith(";")) {
+                String sql = stmt.toString().trim();
+                if (!sql.isEmpty()) {
+                    try (Statement st = conn.createStatement()) {
+                        st.execute(sql);
+                    }
+                }
+                stmt.setLength(0);
+            }
+        }
+    }
+
+    /** 以 UTF-8 读取 classpath 资源文本 */
+    private static String readResource(String path) throws IOException {
+        try (InputStream in = SchemaInit.class.getClassLoader().getResourceAsStream(path)) {
+            if (in == null) {
+                throw new IOException("classpath 资源未找到: " + path);
+            }
+            ByteArrayOutputStream out = new ByteArrayOutputStream();
+            byte[] buf = new byte[1024];
+            int n;
+            while ((n = in.read(buf)) != -1) {
+                out.write(buf, 0, n);
+            }
+            return new String(out.toByteArray(), StandardCharsets.UTF_8);
         }
     }
 

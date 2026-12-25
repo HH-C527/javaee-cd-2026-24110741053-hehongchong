@@ -16,7 +16,8 @@
 | 项 | 内容 |
 |---|---|
 | 题目名称 | 自然音乐歌单推荐与收藏系统 |
-| 题目 / 抽题编号 | `<待填：以问卷星抽题结果为准>` |
+| 题目类别 | 自拟（自然音乐歌单推荐与收藏） |
+| 题目 / 抽题编号 | 自拟题目，无需抽题编号 |
 | 姓名 / 学号 | 何红冲 / 24110741053 |
 | AI 工具声明 | 开发过程使用豆包 AI 编程助手辅助代码审阅、脚本与文档草案生成；明细见 `AI_LOG.md`，未整包提交 AI 生成项目，未伪造运行结果 |
 
@@ -284,7 +285,7 @@ javatest/
 | JDBC URL | `jdbc:h2:file:<用户主目录>/javatest-music/music;AUTO_SERVER=TRUE;MODE=MySQL` |
 | 数据文件 | Windows：`C:\Users\<用户名>\javatest-music\music.mv.db`<br>Linux/macOS：`~/javatest-music/music.mv.db` |
 | 用户名 / 密码 | `sa` / 空 |
-| 初始化 | 应用启动时 `SchemaInit` 自动建表；仅当 `song` 表为空时写入演示数据 |
+| 初始化 | 应用启动时 `SchemaInit` 加载 `db/schema.sql` 建表（DDL 唯一来源）；仅当 `song` 表为空时写入演示数据 |
 
 **表结构：**
 
